@@ -1,0 +1,3 @@
+"use strict";(globalThis.rspackChunkextract_css||=[]).push([[32638],{410(s,_,t){const e=(()=>{try{return window.Static.SQUARESPACE_CONTEXT}catch{throw new Error("@sqs/website-context was imported before window.Static.SQUARESPACE_CONTEXT was set")}})(),c=()=>e?.website?.timeZone;t.d(_,{},{_:e,r:c})},133357(s,_,t){var e=t(410);t.d(_,{context:()=>e._})}}]);
+
+//# sourceMappingURL=https://sourcemaps.squarespace.net/universal/scripts-compressed/sourcemaps/27a09e48a3fa0fd1/32638-213cbb3c22995772-min.en-US.js.map

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/img/:file",
+      "has": [{ "type": "query", "key": "format", "value": "(?<width>100w|300w|500w|750w|1000w|1500w|2500w)" }],
+      "destination": "/img-:width/:file"
+    },
+    { "source": "/img/:file", "destination": "/img-2500w/:file" }
+  ],
+  "headers": [
+    { "source": "/_a/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+  ]
+}
