@@ -8,6 +8,16 @@ const FROM = 'gemmaspence.com <onboarding@resend.dev>';
 
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
+// At most 5 messages in 10 minutes from one address. Each server instance keeps its own count,
+// so this slows a flood down rather than ruling one out.
+const recent = new Map();
+const tooMany = (who, now = Date.now()) => {
+  if (recent.size > 5000) recent.clear();
+  const times = (recent.get(who) || []).filter((t) => now - t < 600000);
+  recent.set(who, [...times, now]);
+  return times.length >= 5;
+};
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
@@ -27,6 +37,8 @@ module.exports = async (req, res) => {
   if (body.trap || !name || !message || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email)) {
     return res.status(400).json({ error: 'invalid' });
   }
+
+  if (tooMany(String(req.headers['x-forwarded-for'] || '').split(',')[0].trim())) return res.status(429).json({ error: 'too_many' });
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(503).json({ error: 'not_configured' });
